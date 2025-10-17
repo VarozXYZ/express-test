@@ -5,9 +5,9 @@ const app = express();
 app.use(express.json())
 
 let db = {
-    "juan": ["Pokémon", "Resident Evil", "Zelda"],
-    "alba": ["Animal Crossing", "Mario", "Silent Hill"],
-    "pepe": ["Final Fantasy", "Goat Simulator"]
+    "Juan": ["Pokémon", "Resident Evil", "Zelda"],
+    "Alba": ["Animal Crossing", "Mario", "Silent Hill"],
+    "Pepe": ["Final Fantasy", "Goat Simulator"]
 }
 
 app.listen(3030, () => {
@@ -17,14 +17,13 @@ app.listen(3030, () => {
 app.get("/:nombre", (req, res) => {
     const nombre = req.params.nombre;
     res.send(db[nombre]);
-    console.log(db)
 })
 
 app.post("/nuevaPersona", (req, res) => {
     console.log("Intento de agregar persona a la base de datos.");
     const nuevaPersona = req.body;
     db = { ...db, ...nuevaPersona};
-    res.send(`Persona añadida: ${nuevaPersona} `);
+    res.send(`Persona añadida: ${JSON.stringify(nuevaPersona)}`);
 })
 
 app.post("/:nombre/nuevoJuego", (req, res) => {
